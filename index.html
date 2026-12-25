@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Churnaut: your website, made personal</title>
+<meta name="description" content="Churnaut personalises your website for prospects you’re already reaching out to. They click your link; the headline, case study, logos and CTA are theirs before the page paints.">
+<meta property="og:title" content="Churnaut: your website, made personal">
+<meta property="og:description" content="Personalise your website for the prospects you’re already reaching out to.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.6 -1.4 3.2 3.2'%3E%3Cpath d='M-.66-.46a.66.66 0 1 1 1.28.24C.62.4.3 1.05-.33 1.34c-.08.03-.13-.05-.07-.1C-.08.98.08.6.02.2A.66.66 0 0 1-.66-.46Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rozha-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>
+  // Decide once, before paint: live glass, or the still composition.
+  (function (d) {
+    var gl = null;
+    try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+    if (gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.className = 'live';
+    if (gl) { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    // If a script never arrives, fall back rather than leave holes in the type.
+    setTimeout(function () { if (!(window.CN && CN.running)) d.className = ''; }, 6000);
+  })(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <a class="word" href="#top">Churnaut</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a class="book" href="#demo">Book a demo</a>
+  </nav>
+</header>
+
+<canvas id="glass" aria-hidden="true"></canvas>
+
+<main id="main">
+
+  <section class="hero paper" data-panel>
+    <h1><span class="l1">Your <span class="w">website<span class="slot" data-mark="comma"><i>,</i></span></span></span> <span class="l2">made <span>personal</span></span></h1>
+    <div class="intro">
+      <p>Churnaut personalises your website for prospects you’re already reaching out to. They click your link, and the page is about them.</p>
+      <a class="pill" href="#demo">Book a demo</a>
+    </div>
+  </section>
+
+  <section class="channels ink" id="how" data-scene="channels">
+    <div class="stage" data-panel>
+      <h2>Add a secure token<br>to any link you send.</h2>
+      <ul>
+        <li>Email<span class="slot" data-mark="slash"><i>/</i></span></li>
+        <li>LinkedIn<span class="slot" data-mark="slash"><i>/</i></span></li>
+        <li>PDFs<span class="slot" data-mark="slash"><i>/</i></span></li>
+        <li>Newsletters<span class="slot" data-mark="slash"><i>/</i></span></li>
+        <li>SMS<span class="slot" data-mark="slash"><i>/</i></span></li>
+        <li>WhatsApp</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="match paper" data-scene="match">
+    <div class="stage" data-panel>
+      <h2>One click matches the token<br>to a record in your CRM.</h2>
+      <p class="sum"><span class="a">k7Qx</span><span class="slot" data-mark="equals"><i>=</i></span><span class="b">Mira</span><small class="a">The token in the link</small><small class="b">Mira Okafor<br>VP Operations<br>Osprey Freight</small></p>
+    </div>
+  </section>
+
+  <section class="swap" data-scene="swap">
+    <h2 class="hush">The headline, case study, logos and CTA change before the page paints.</h2>
+    <div class="stage">
+      <div class="page paper" data-panel>
+        <p class="seen">Your website, for everyone</p>
+        <p class="say">Shift planning for <span class="w">every team<span class="slot" data-mark="period"><i>.</i></span></span></p>
+        <div class="rest">
+          <p>Case study<br><b>How a growing business tidied its rota</b></p>
+          <p class="logos" aria-label="Customers"><b>Alder Retail</b><b>Nimbus Health</b><b>Corvid Media</b></p>
+          <p><span class="pill">Get started</span></p>
+        </div>
+      </div>
+      <div class="page ink" data-panel data-over>
+        <p class="seen">Your website, for Mira</p>
+        <p class="say"><span class="w">Osprey<span class="slot" data-mark="apostrophe"><i>’</i></span>s</span> night shift, planned.</p>
+        <div class="rest">
+          <p>Case study<br><b>How Kestrel Lines covers nights and weekends</b></p>
+          <p class="logos" aria-label="Customers"><b>Kestrel Lines</b><b>Portway Cargo</b><b>Tern Haulage</b></p>
+          <p><span class="pill">Plan Osprey’s first week</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="before ink" data-panel>
+    <p>Headline, case study, logos and CTA. Swapped before the page paints, so Mira never sees the other one.</p>
+  </section>
+
+  <section class="scout ink" data-panel>
+    <blockquote><span class="slot" data-mark="quotes"><i>“</i></span>Mira from Osprey Freight just read your pricing page. Twice.</blockquote>
+    <div class="cap">
+      <h2>Scout AI writes to the account owner in Slack.</h2>
+      <p>One alert, summarising the visit while it still matters.</p>
+    </div>
+  </section>
+
+  <section class="guess paper" data-scene="guess">
+    <div class="stage" data-panel>
+      <h2>IP tools guess.<br>Your link already knows.</h2>
+      <p class="row"><small>What an IP address tells you</small><span class="big">Someone <span class="w">in Leeds<span class="slot" data-mark="question"><i>?</i></span></span></span></p>
+      <p class="row"><small>What your link tells you</small><span class="big">Mira <span class="w">Okafor<span class="slot" data-mark="period"><i>.</i></span></span></span></p>
+      <div class="cols">
+        <p>Churnaut never looks up a company from an IP address, so it works for buyers at home, on a phone or on hotel wifi.</p>
+        <p>If a link is forwarded, it still carries the original recipient’s token.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="setup ink" data-panel>
+    <h2>Set up in under 5 minutes.</h2>
+    <p class="clock" aria-hidden="true">4<span class="slot" data-mark="colon"><i>:</i></span><span>59</span></p>
+    <div class="cols">
+      <p>Paste the script. Connect your CRM. Send your first link.</p>
+      <p>The script is about 2KB and answers in under 45ms at the edge.</p>
+    </div>
+  </section>
+
+  <section class="pricing paper" id="pricing" data-panel>
+    <h2>Pricing, by the month.</h2>
+    <div class="plans">
+      <article>
+        <span class="slot drop" data-drop></span>
+        <h3>Starter</h3>
+        <p class="price">$199</p>
+        <ul><li>1 domain</li><li>500 resolves</li><li>5 rules</li><li>HubSpot sync</li><li>Webhooks</li></ul>
+        <a href="mailto:contact@churnaut.com?subject=Demo%3A%20Starter">Ask about Starter</a>
+      </article>
+      <article>
+        <span class="slot drop" data-drop></span>
+        <h3>Growth</h3>
+        <p class="price">$399</p>
+        <ul><li>3 domains</li><li>5,000 resolves</li><li>Unlimited rules</li><li>HubSpot, Pipedrive, Zoho</li><li>Scout AI</li></ul>
+        <a href="mailto:contact@churnaut.com?subject=Demo%3A%20Growth">Ask about Growth</a>
+      </article>
+      <article>
+        <span class="slot drop" data-drop></span>
+        <h3>Pro</h3>
+        <p class="price">$799</p>
+        <ul><li>10 domains</li><li>Unlimited resolves</li><li>Unlimited rules</li><li>All CRM integrations</li><li>Dedicated onboarding</li></ul>
+        <a href="mailto:contact@churnaut.com?subject=Demo%3A%20Pro">Ask about Pro</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="faq paper" id="faq" data-panel>
+    <h2>Fair questions</h2>
+    <div class="list">
+      <details name="faq" open><summary>What if someone forwards the link?<span class="slot bead"></span></summary><p>It still carries the original recipient’s token. The page is personalised for the person you sent it to.</p></details>
+      <details name="faq"><summary>Does it work for remote buyers?<span class="slot bead"></span></summary><p>Yes. The token is in the link, so the network they’re on makes no difference.</p></details>
+      <details name="faq"><summary>Will it slow my site down?<span class="slot bead"></span></summary><p>The script is about 2KB and the lookup takes under 45ms at the edge. The swap is done before the page paints.</p></details>
+      <details name="faq"><summary>What can change on the page?<span class="slot bead"></span></summary><p>The headline, the case study, the logos and the CTA.</p></details>
+      <details name="faq"><summary>What counts as a resolve?<span class="slot bead"></span></summary><p>One click on a tokenised link, matched to a record in your CRM.</p></details>
+      <details name="faq"><summary>Which CRMs does it work with?<span class="slot bead"></span></summary><p>HubSpot on Starter. HubSpot, Pipedrive and Zoho on Growth. Every CRM integration on Pro.</p></details>
+    </div>
+  </section>
+
+  <section class="end ink" id="demo" data-panel>
+    <h2 class="hush">Book a demo</h2>
+    <p class="bye"><span>Talk</span> <span class="w">soon<span class="slot" data-mark="comma"><i>,</i></span></span> <span class="sig">Churnaut</span></p>
+    <div class="intro">
+      <a class="pill" href="mailto:contact@churnaut.com?subject=Book%20a%20demo">Book a demo</a>
+      <p><a href="mailto:contact@churnaut.com?subject=Book%20a%20demo">contact@churnaut.com</a></p>
+    </div>
+    <footer>
+      <p>Churnaut Technologies Private Limited, Bengaluru</p>
+      <p>CIN U62099KA2026PTC223262</p>
+      <p>Mira and the companies in these examples are fictional.</p>
+    </footer>
+  </section>
+
+</main>
+<script defer src="js/marks.js"></script>
+<script defer src="js/glass.js"></script>
+<script defer src="js/site.js"></script>
+</body>
+</html>

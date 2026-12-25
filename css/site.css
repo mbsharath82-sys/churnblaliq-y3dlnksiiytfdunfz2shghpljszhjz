@@ -1,0 +1,268 @@
+@font-face{font-family:Rozha;src:url(../fonts/rozha-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Anek;src:url(../fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
+
+:root{
+  --m:clamp(20px,3.4vw,64px);
+  --big:13.7vw;
+  --text:clamp(17px,1.36vw,23px);
+  --lead:clamp(23px,2.3vw,40px);
+  --display:Rozha,"Bodoni 72",Didot,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:#fff;overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{font:500 var(--text)/1.36 Anek,"Helvetica Neue",Arial,sans-serif;color:#000;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit}
+i,b,small{font:inherit}
+ul{list-style:none}
+.paper{background:#fff;color:#000}
+.ink{background:#000;color:#fff}
+.w{white-space:nowrap}
+.hush,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;z-index:20;left:var(--m);top:16px;background:#000;color:#fff;padding:12px 18px}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:2px}
+
+h1,.say,.sum,.big,.clock,.price,.bye,blockquote,.channels ul,.faq h2,.word{font-family:var(--display);font-weight:400;letter-spacing:-.022em;font-variant-ligatures:none}
+h2,h3{font:inherit}
+section h2{max-width:15em;font-size:var(--lead);line-height:1.12;letter-spacing:-.012em;text-wrap:balance}
+
+.pill{display:inline-flex;align-items:center;min-height:52px;padding:4px 26px 0;border-radius:99px;background:#000;color:#fff;text-decoration:none;white-space:nowrap}
+.ink .pill{background:#fff;color:#000}
+a.pill{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+a.pill:hover{transform:scale(1.045)}
+a.pill:active{transform:scale(.98)}
+
+/* The canvas floats above the page and paints only where glass, shadow or light falls. */
+#glass{position:fixed;inset:0 0 auto 0;width:100%;height:100lvh;z-index:5;pointer-events:none;display:none}
+.live #glass{display:block}
+
+/* A slot is a place in the type where the glass can sit. All numbers are in ems of the slot's own type.
+   --w room it takes in the line, --s size of one glass unit, --x --y nudge, angles in degrees. */
+.slot{--w:.3;--s:.3;--x:0;--y:0;--yaw:18;--pitch:-8;--roll:0;position:relative;display:inline-block}
+.slot i{font-style:normal}
+.slot{width:calc(var(--w)*1em)}
+.slot i{color:transparent}
+
+/* No WebGL, no script or reduced motion: the same marks as stills, in the same places. */
+html:not(.live) .slot[data-mark]::after,html:not(.live) .drop::after{content:"";position:absolute;left:calc(50% + var(--x)*1em);top:calc(50% + var(--y)*1em);width:calc(var(--s)*4em);aspect-ratio:1;transform:translate(-50%,-50%);background:var(--still) center/contain no-repeat;pointer-events:none}
+html:not(.live) .paper .slot::after{mix-blend-mode:multiply}
+html:not(.live) .ink .slot::after{mix-blend-mode:screen}
+.paper [data-mark=comma]{--still:url(../stills/comma-paper.webp)}
+.ink [data-mark=comma]{--still:url(../stills/comma-ink.webp)}
+[data-mark=slash]{--still:url(../stills/slash-ink.webp)}
+[data-mark=equals]{--still:url(../stills/equals-paper.webp)}
+[data-mark=apostrophe]{--still:url(../stills/apostrophe-ink.webp)}
+[data-mark=quotes]{--still:url(../stills/quotes-ink.webp)}
+[data-mark=question]{--still:url(../stills/question-paper.webp)}
+[data-mark=period],.drop{--still:url(../stills/period-paper.webp)}
+[data-mark=colon]{--still:url(../stills/colon-ink.webp)}
+
+/* nav: inverts per pixel against whatever is behind it */
+.nav{position:fixed;z-index:10;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:18px var(--m);color:#fff;mix-blend-mode:difference;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.nav.away:not(:focus-within){transform:translateY(-110%)}
+.nav a{text-decoration:none}
+.word{font-size:30px;line-height:44px}
+.nav nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px)}
+.nav nav a{padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 11px)/0 1.5px no-repeat;transition:background-size .4s cubic-bezier(.2,.8,.2,1)}
+.nav nav a:hover{background-size:100% 1.5px}
+
+/* 1 hero */
+.hero{min-height:100svh;padding:110px var(--m) clamp(28px,4.6vh,52px);display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:min(var(--big),31svh);line-height:.88;margin-top:auto;margin-bottom:auto}
+h1>span{display:block}
+.hero .slot{--w:.2;--s:.78;--x:.29;--y:.18;--yaw:20;--pitch:-10;--roll:-5}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.intro p{max-width:31em;text-wrap:pretty}
+.hero .intro p{font-size:clamp(20px,1.78vw,31px);line-height:1.24;letter-spacing:-.006em;max-width:27em}
+
+/* 2 channels */
+.stage{min-height:100svh;padding:clamp(84px,12vh,130px) var(--m) clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:space-between}
+.channels ul{display:flex;flex-wrap:wrap;font-size:min(10.2vw,24svh);line-height:1.06;margin-left:-.03em;margin-right:-1em}
+.channels li{white-space:nowrap}
+.channels .slot{--w:.7;--s:.5;--x:.02;--y:-.03;--yaw:30;--pitch:-8;text-align:center}
+
+/* 3 match */
+.sum{font-size:min(17.6vw,46svh);line-height:.9;display:grid;grid-template-columns:auto 1fr auto;align-items:center;margin:auto 0}
+.match .slot{--w:.7;--s:.34;--y:.05;--yaw:-26;--pitch:16;text-align:center;justify-self:center}
+.sum small{align-self:start;font:500 var(--text)/1.36 Anek,sans-serif;letter-spacing:0;margin-top:1.6em;max-width:15em}
+.sum small.b{grid-column:3}
+
+/* 4 swap */
+.swap{position:relative}
+.page{padding-top:clamp(28px,4vh,44px)}
+.swap .page{min-height:100svh;padding-inline:var(--m);padding-bottom:clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:space-between}
+.swap .stage{padding:0;display:block;min-height:0;position:relative}
+.say{font-size:min(13.4vw,29svh);line-height:.9;max-width:8.2em}
+.swap .paper .slot{--w:.2;--s:.235;--x:.05;--y:.16;--yaw:0}
+.swap .ink .slot{--w:.4;--s:.42;--x:.0;--y:-.2;--yaw:-20;--pitch:-8;--roll:4}
+.rest{display:grid;grid-template-columns:1fr auto auto;gap:40px;align-items:end}
+.rest b{display:block;font-size:var(--lead);line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
+.seen{font-size:var(--lead);line-height:1.14;letter-spacing:-.012em}
+.rest .logos{display:flex;gap:4px clamp(18px,2vw,40px);flex-wrap:wrap;padding-right:clamp(0px,4vw,90px)}
+.rest .logos b{font-family:var(--display);font-size:clamp(18px,1.9vw,34px);letter-spacing:-.01em}
+.before{min-height:62svh;padding:0 var(--m);display:flex;align-items:center}
+.before p{max-width:19em;font-size:var(--lead);line-height:1.16;letter-spacing:-.012em;margin-left:auto;text-wrap:pretty}
+
+/* 5 scout */
+.scout{min-height:100svh;padding:clamp(48px,6vh,80px) var(--m) clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:space-between;gap:44px}
+blockquote{font-size:min(8.3vw,16svh);line-height:.98;text-wrap:pretty}
+.scout .slot{--w:2.6;--s:.86;--x:.02;--y:.06;--yaw:24;--pitch:-12;height:2em}
+.scout .slot{display:block}
+.cap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cap p{max-width:24em;align-self:end}
+
+/* 6 guess */
+.row{display:block}
+.row small,.row .big{display:block}
+.big{font-size:min(9.7vw,21svh);line-height:1}
+.guess .stage{gap:3vh}
+.guess .big{margin-top:.02em}
+.guess .slot{--w:.6}
+.guess [data-mark=question]{--s:.52;--x:.22;--y:-.06;--yaw:-24;--pitch:-8}
+.guess [data-mark=period]{--w:.4;--s:.36;--x:.06;--y:.13;--yaw:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cols p{max-width:26em;text-wrap:pretty}
+
+/* 7 setup */
+.setup{min-height:100svh;padding:clamp(84px,12vh,130px) var(--m) clamp(28px,5vh,56px);display:flex;flex-direction:column;justify-content:space-between}
+.clock{font-size:min(50vw,84svh);line-height:.74;letter-spacing:-.03em;text-align:center;white-space:nowrap;margin:auto 0;padding-bottom:.03em}
+.setup .slot{--w:.36;--s:.185;--y:.075;--yaw:-16;--pitch:8}
+
+/* 8 pricing */
+.pricing{padding:clamp(84px,14vh,150px) var(--m) clamp(60px,10vh,110px)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,64px);margin-top:clamp(40px,8vh,90px)}
+.plans article{display:flex;flex-direction:column;align-items:flex-start}
+.drop{display:block;height:clamp(170px,18vw,300px);width:100%!important}
+article:nth-child(1){--r:.042}article:nth-child(2){--r:.06}article:nth-child(3){--r:.083}
+html:not(.live) .drop::after{left:0;top:auto;bottom:0;transform:none;width:calc(var(--r)*max(100vw,900px)*2*1.667);margin:0 0 calc(var(--r)*max(100vw,900px)*-.667) calc(var(--r)*max(100vw,900px)*-.667)}
+.price{font-size:9.4vw;line-height:1;margin-left:-.02em}
+.plans ul{margin:18px 0 26px}
+.plans li{line-height:1.5}
+.plans a{padding:8px 0;text-underline-offset:.22em;text-decoration-thickness:1.5px}
+.plans a:hover{text-decoration-thickness:3px}
+
+/* 9 faq */
+.faq{padding:clamp(60px,10vh,120px) var(--m) clamp(90px,16vh,180px);display:grid;grid-template-columns:1fr 1.25fr;gap:40px}
+.faq h2{font-size:8.2vw;line-height:.9;max-width:4em}
+summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:72px;cursor:pointer;list-style:none;font-size:clamp(20px,1.78vw,31px);line-height:1.2;letter-spacing:-.006em}
+summary::-webkit-details-marker{display:none}
+details{border-top:1.5px solid}
+details:last-child{border-bottom:1.5px solid}
+details p{padding:0 90px 26px 0;max-width:34em}
+.bead{--yaw:0;flex:none;width:36px!important;height:36px;--px:15}
+.bead::before{content:"";position:absolute;inset:12px;border-radius:50%;background:currentColor;transition:transform .3s}
+details[open] .bead::before{transform:scale(0)}
+html:not(.live) details[open] .bead::before{transform:scale(2)}
+
+/* 10 end */
+.end{min-height:100svh;padding:clamp(84px,12vh,130px) var(--m) max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.bye{font-size:min(17.4vw,36svh);line-height:.9;margin:auto 0}
+.bye .sig{display:block}
+.end .slot{--w:.3;--s:.62;--x:.32;--y:.2;--yaw:-20;--pitch:-8;--roll:-4}
+.end .intro{align-items:center;justify-content:flex-start;gap:28px}
+.end .intro a:not(.pill){text-underline-offset:.22em;text-decoration-thickness:1.5px;display:inline-block;padding:10px 0}
+footer{display:flex;flex-wrap:wrap;gap:6px 40px;font-size:15px}
+footer p:last-child{margin-left:auto}
+
+/* Live choreography: the page scrolls natively; scenes simply stay a while. */
+.live .channels{height:270svh}
+.live .match{height:170svh}
+.live .guess{height:250svh}
+.live .swap{height:330svh}
+.live .stage{position:sticky;top:0;height:100svh}
+.live .swap .page{position:absolute;inset:0}
+.live .swap .ink{clip-path:circle(0)}
+
+/* A phone on its side: pinned scenes must fit, because what falls off cannot be scrolled to */
+@media (max-height:560px) and (orientation:landscape){
+  :root{--text:15px;--lead:19px}
+  .stage,.setup,.scout,.end{padding-top:22px;padding-bottom:18px}
+  .hero{padding-top:64px;padding-bottom:18px}
+  h1{font-size:min(13vw,27svh)}
+  .hero .intro p{font-size:17px}
+  .channels ul{font-size:min(10.2vw,21svh)}
+  .sum{font-size:min(17.6vw,38svh)}
+  .say{font-size:min(13.4vw,23svh)}
+  .swap .page{padding-block:18px}
+  .rest{gap:22px}
+  .rest b{font-size:17px}
+  .rest .logos{padding:0;flex-wrap:nowrap}
+  .rest .logos b{font-size:15px;white-space:nowrap}
+  .pill{min-height:44px;padding-inline:20px}
+  .guess .stage{gap:10px}
+  .big{font-size:min(9.7vw,18svh)}
+  .cols{gap:22px}
+  .clock{font-size:58svh}
+  .scout{gap:20px}
+}
+
+/* Phone, and any narrow upright screen: its own composition */
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+  :root{--text:clamp(17px,2.3vw,21px);--lead:clamp(25px,3.6vw,34px)}
+  .nav{padding:12px var(--m)}
+  .nav nav a:not(.book){display:none}
+  .word{font-size:27px}
+  .stage,.setup,.scout,.end{padding-top:88px;padding-bottom:max(26px,env(safe-area-inset-bottom))}
+  .cols,.cap{grid-template-columns:1fr;gap:14px}
+
+  /* four stacked words; the comma hangs off the edge of them into the gap beside "made" */
+  .hero{padding:80px var(--m) max(26px,env(safe-area-inset-bottom));justify-content:space-between}
+  h1{font-size:min(22.2vw,14svh);line-height:.89;margin:auto 0}
+  h1 .w,h1 .l2>span{display:block}
+  .hero .slot{--w:0;--s:.84;--x:.38;--y:.42;--yaw:24;--roll:-6}
+  .hero .intro{flex-direction:column;align-items:flex-start;gap:22px}
+  .hero .intro p{font-size:clamp(20px,2.9vw,27px)}
+
+  /* one channel to a line; the slash walks down the page */
+  .channels ul{flex-direction:column;font-size:min(16vw,9.8svh);line-height:1.2;margin-right:0}
+  .channels .slot{--w:.6;--s:.52;--x:.08}
+  .live .channels{height:230svh}
+
+  /* a sum, written the way you would on paper */
+  .sum{font-size:min(39vw,18.6svh);grid-template-columns:1fr;line-height:.84}
+  .match .slot{--w:1.4;--s:.35;--x:-.34;--y:0;height:.98em;justify-self:start}
+  .sum small.a{grid-row:2;margin:.9em 0 .6em .3em}
+  .sum small.b{grid-column:1;margin:.9em 0 0 .3em}
+
+  .say{font-size:min(16.6vw,11svh);line-height:.94}
+  .rest{grid-template-columns:1fr;gap:20px}
+  .rest b{font-size:clamp(21px,3vw,28px)}
+  .rest .logos{gap:2px 18px}
+  .swap .paper .slot{--s:.28;--x:.08}
+  .swap .ink .slot{--s:.52;--w:.42;--y:-.24}
+  .live .swap{height:290svh}
+  .before{min-height:50svh}
+
+  blockquote{font-size:min(14.6vw,8.6svh);line-height:.98}
+  .scout{gap:30px}
+  .scout .slot{--s:.92;--x:-.2;height:2.3em}
+
+  .big{font-size:min(17vw,10svh);line-height:.94;margin-top:.1em!important}
+  .guess .stage{gap:18px}
+  .big>.w{display:block}
+  .guess [data-mark=question]{--s:.7;--x:.78;--y:-.24}
+  .guess [data-mark=period]{--s:.42;--y:.12}
+  .live .guess{height:220svh}
+
+  /* the clock breaks in two and fills the screen */
+  .clock{font-size:min(80vw,44svh);line-height:.76;text-align:left;margin-left:-.02em}
+  .clock span:last-child{display:block}
+  .setup .slot{--w:.6;--s:.215;--x:-.02;--y:.03}
+
+  /* each plan keeps its drop at its shoulder */
+  .pricing{padding-top:96px}
+  .plans{grid-template-columns:1fr;gap:56px;margin-top:44px}
+  .plans article{position:relative;border-top:1.5px solid;padding-top:22px}
+  .drop{position:absolute;right:0;top:32px;width:170px!important;height:170px}
+  .price{font-size:20.5vw;margin-top:.04em}
+
+  .faq{grid-template-columns:1fr;gap:34px;padding-bottom:110px}
+  .faq h2{font-size:18vw}
+  details p{padding-right:52px}
+
+  .bye{font-size:min(20.4vw,14svh);line-height:.94}
+  .bye>span{display:block}
+  .end .slot{--w:0;--s:.84;--x:.9;--y:-.34;--yaw:-22}
+  .end .intro{flex-wrap:wrap;gap:8px 18px}
+  footer{flex-direction:column;font-size:14px}
+  footer p:last-child{margin:0}
+}
